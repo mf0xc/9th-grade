@@ -1,6 +1,6 @@
 /* ===== الإعدادات: الصق بيانات مشروعك هنا (Supabase > Project Settings > API) ===== */
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY'; // المفتاح العام فقط، لا تضع service_role أبداً
+const SUPABASE_URL = 'https://zwgkbimdjyyamxewpdgq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3Z2tiaW1kanl5YW14ZXdwZGdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjg0NDEsImV4cCI6MjExMzk0NDQ0MX0.O7JrPZ1OMHz8padcJNWSMlv9peHzjq1L-CtQR4lxsl0'; // المفتاح العام فقط، لا تضع service_role أبداً
 const EXAM_DATE = new Date('2027-06-01T08:00:00'); // بتوقيت جهاز الطالب
 const WEAK = 60;
 /* ================================================================== */
