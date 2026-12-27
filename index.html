@@ -27,7 +27,7 @@
   <nav>
     <button data-view="home" class="active"><i class="fa-solid fa-house"></i>الرئيسية</button>
     <button data-view="quiz"><i class="fa-solid fa-pen"></i>الاختبارات</button>
-    <button data-view="stats"><i class="fa-solid fa-chart-column"></i>التقدم</button>
+    <button data-view="stats"><i class="fa-solid fa-chart-column"></i>ملفي</button>
     <button data-view="planner"><i class="fa-solid fa-calendar-days"></i>خطتي</button>
     <button id="logout"><i class="fa-solid fa-right-from-bracket"></i>خروج</button>
   </nav>
@@ -39,21 +39,25 @@
         <div id="countdown" class="count"></div>
       </div>
       <div id="summary" class="grid"></div>
+      <div class="card"><h3>الكؤوس</h3><div class="trophies grid"></div></div>
       <div id="weakHome" class="card"></div>
     </section>
 
     <section id="quiz" hidden>
       <h2>اختبر نفسك</h2>
       <div id="picker" class="card">
+        <div id="subjectList" class="grid"></div>
         <label>المادة<select id="qSubject"></select></label>
         <label>الدرس<select id="qLesson"></select></label>
+        <label>عدد الأسئلة<select id="qCount"><option value="10">10</option><option value="20">20</option><option value="0">كل الأسئلة</option></select></label>
         <button class="btn" id="startQuiz">ابدأ الاختبار</button>
       </div>
       <div id="quizBox" class="card" hidden></div>
     </section>
 
     <section id="stats" hidden>
-      <h2>تقدمك</h2>
+      <h2>ملفي وتقدمي</h2>
+      <div class="card"><h3>كؤوسي</h3><div class="trophies grid"></div></div>
       <div id="weak" class="card"></div>
       <div class="card chart"><canvas id="chart" aria-label="نسبة الإتقان لكل مادة"></canvas></div>
       <div id="mastery" class="card"></div>
@@ -83,6 +87,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="questions.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
