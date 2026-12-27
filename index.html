@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تاسعي | رفيقك إلى الامتحان</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="loader" role="status" aria-label="جارٍ التحميل"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+<div id="toasts" aria-live="polite"></div>
+
+<main id="auth" class="card" hidden>
+  <h1>تاسعي</h1>
+  <form id="authForm">
+    <label id="nameRow" hidden>اسم الطالب<input id="name" maxlength="60" autocomplete="name"></label>
+    <label>البريد الإلكتروني<input id="email" type="email" required autocomplete="email"></label>
+    <label>كلمة المرور<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+    <button class="btn" id="authBtn">تسجيل الدخول</button>
+  </form>
+  <button class="link" id="authSwitch">ليس لديك حساب؟ أنشئ حساباً</button>
+</main>
+
+<div id="app" hidden>
+  <nav>
+    <button data-view="home" class="active"><i class="fa-solid fa-house"></i>الرئيسية</button>
+    <button data-view="quiz"><i class="fa-solid fa-pen"></i>الاختبارات</button>
+    <button data-view="stats"><i class="fa-solid fa-chart-column"></i>التقدم</button>
+    <button data-view="planner"><i class="fa-solid fa-calendar-days"></i>خطتي</button>
+    <button id="logout"><i class="fa-solid fa-right-from-bracket"></i>خروج</button>
+  </nav>
+  <div class="content">
+    <section id="home">
+      <h2 id="hello"></h2>
+      <div class="card hero">
+        <p>الوقت المتبقي للامتحان النهائي</p>
+        <div id="countdown" class="count"></div>
+      </div>
+      <div id="summary" class="grid"></div>
+      <div id="weakHome" class="card"></div>
+    </section>
+
+    <section id="quiz" hidden>
+      <h2>اختبر نفسك</h2>
+      <div id="picker" class="card">
+        <label>المادة<select id="qSubject"></select></label>
+        <label>الدرس<select id="qLesson"></select></label>
+        <button class="btn" id="startQuiz">ابدأ الاختبار</button>
+      </div>
+      <div id="quizBox" class="card" hidden></div>
+    </section>
+
+    <section id="stats" hidden>
+      <h2>تقدمك</h2>
+      <div id="weak" class="card"></div>
+      <div class="card chart"><canvas id="chart" aria-label="نسبة الإتقان لكل مادة"></canvas></div>
+      <div id="mastery" class="card"></div>
+    </section>
+
+    <section id="planner" hidden>
+      <h2>خطة الدراسة</h2>
+      <div class="card">
+        <label>هدفك اليومي (ساعات)<input id="target" type="number" min="1" max="12"></label>
+        <p id="planInfo"></p>
+        <button class="btn alt" id="autoPlan">وزّع المواد تلقائياً</button>
+        <div id="week"></div>
+        <button class="btn" id="savePlan">احفظ الخطة</button>
+      </div>
+      <div class="card">
+        <h3>سجّل دراستك</h3>
+        <label>المادة<select id="logSubject"></select></label>
+        <div class="timer" id="timer">00:00:00</div>
+        <button class="btn" id="timerBtn">ابدأ المؤقت</button>
+        <label>أو أدخل الساعات يدوياً<input id="hours" type="number" min="0.25" max="12" step="0.25"></label>
+        <button class="btn alt" id="addLog">سجّل الساعات</button>
+      </div>
+      <div id="hoursBox" class="card"></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
