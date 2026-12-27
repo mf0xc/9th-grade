@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text&display=swap');
 :root{color-scheme:dark;--bg:#000000;--card:#0d0d0d;--line:#1f1f1f;--gold:#fbbf24;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
@@ -58,3 +59,10 @@ summary{cursor:pointer;min-height:36px}
 .subject{padding:10px;margin-bottom:12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .subject.on{border-color:var(--accent)}
 .badge{display:block;font-size:.75rem;color:var(--gold)}
+.math{unicode-bidi:isolate;font-family:'STIX Two Text','Cambria Math',serif;font-size:1.15em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.frac>span{padding:0 .25em}
+.frac>span+span{border-top:1.5px solid}
+.rt{border-top:1.5px solid}
+.question{font-size:1.35rem;line-height:2.6}
+.option{text-align:center;font-size:1.2rem}

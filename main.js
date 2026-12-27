@@ -1,6 +1,6 @@
 /* ===== الإعدادات: الصق بيانات مشروعك هنا (Supabase > Project Settings > API) ===== */
-const SUPABASE_URL = 'https://zwgkbimdjyyamxewpdgq.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3Z2tiaW1kanl5YW14ZXdwZGdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNjg0NDEsImV4cCI6MjExMzk0NDQ0MX0.O7JrPZ1OMHz8padcJNWSMlv9peHzjq1L-CtQR4lxsl0'; // المفتاح العام فقط، لا تضع service_role أبداً
+const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY'; // المفتاح العام فقط، لا تضع service_role أبداً
 const EXAM_DATE = new Date('2027-06-01T08:00:00'); // بتوقيت جهاز الطالب
 const WEAK = 60;
 const TROPHIES = [
@@ -201,12 +201,33 @@ function startQuiz() {
   showQuestion();
 }
 
+// يعرض المعادلات داخل النص العربي من اليسار لليمين مع كسور وجذور
+function math(text) {
+  const atom = String.raw`(?:\d*√?\((?:[^()]|\([^()]*\))*\)|[A-Za-z0-9.π√²³]+)`;
+  const fraction = new RegExp(`(${atom})\\s*/\\s*(${atom})`, 'g');
+  const bare = t => /^\([^()]*\)$/.test(t) ? t.slice(1, -1) : t;
+  const count = (t, c) => t.split(c).length - 1;
+  const safe = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(text).replace(/[^\u0600-\u06FF\s][^\u0600-\u06FF]*/g, run => {
+    // الرموز التي تتبع الجملة العربية تبقى خارج المعادلة
+    let head = run.match(/^(?:=>|[÷×=+<>≤≥:\s]|-\s|\))*/)[0], body = run.slice(head.length), tail = '';
+    while (/[\s:.\-]$/.test(body) || (body.endsWith(')') && count(body, ')') > count(body, '('))) {
+      tail = body.slice(-1) + tail; body = body.slice(0, -1);
+    }
+    if (!/[A-Za-z0-9√π]/.test(body)) return safe(run);
+    const html = safe(body)
+      .replace(fraction, (_, a, b) => `<span class="frac"><span>${bare(a)}</span><span>${bare(b)}</span></span>`)
+      .replace(/√(\d+(?:\.\d+)?|[A-Za-z])/g, '√<span class="rt">$1</span>');
+    return `${safe(head)}<span class="math" dir="ltr">${html}</span>${safe(tail)}`;
+  });
+}
+
 function showQuestion() {
   const q = quiz.questions[quiz.i], box = $('#quizBox');
   const options = q.options.length > 2 ? shuffle([...q.options]) : q.options;
   box.innerHTML = `<p>سؤال ${quiz.i + 1} من ${quiz.questions.length} | نقاط هذا الاختبار: <b id="live">${quiz.points}</b></p>
-    <p class="question">${esc(q.question)}</p>
-    ${options.map(o => `<button class="option" data-o="${esc(o)}"><bdi>${esc(o)}</bdi></button>`).join('')}
+    <p class="question">${math(q.question)}</p>
+    ${options.map(o => `<button class="option" data-o="${esc(o)}">${math(o)}</button>`).join('')}
     <div id="feedback" aria-live="polite"></div>`;
   const buttons = [...box.querySelectorAll('.option')];
   buttons.forEach(b => b.onclick = () => {
@@ -216,7 +237,7 @@ function showQuestion() {
     buttons.forEach(x => { x.disabled = true; if (x.dataset.o === q.correct) x.classList.add('right'); });
     $('#live').textContent = quiz.points;
     const last = quiz.i === quiz.questions.length - 1;
-    $('#feedback').innerHTML = `<p class="explain">${ok ? `إجابة صحيحة، +${q.points} نقطة.` : 'إجابة خاطئة.'} ${esc(q.explanation)}</p>
+    $('#feedback').innerHTML = `<p class="explain">${ok ? `إجابة صحيحة، +${q.points} نقطة.` : 'إجابة خاطئة.'} ${math(q.explanation)}</p>
       <button class="btn" id="next">${last ? 'أنهِ الاختبار' : 'السؤال التالي'}</button>`;
     $('#next').onclick = () => { if (last) finishQuiz(); else { quiz.i++; showQuestion(); } };
   });
